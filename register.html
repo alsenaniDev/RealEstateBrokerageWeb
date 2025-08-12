@@ -41,30 +41,30 @@
                             <div class="row g-3">
                                 <div class="col-12">
                                     <label class="form-label">الاسم الكامل</label>
-                                    <input type="text" class="form-control" name="fullName" required minlength="3"
-                                        placeholder="مثال: محمد العسيري">
+                                    <input type="text" value="محمد العسيري" class="form-control" name="fullName"
+                                        required minlength="3" placeholder="مثال: محمد العسيري">
                                     <div class="invalid-feedback">أدخل اسمًا صحيحًا (3 أحرف فأكثر).</div>
                                 </div>
 
                                 <div class="col-12 col-md-6">
                                     <label class="form-label">البريد الإلكتروني</label>
-                                    <input type="email" class="form-control" name="email" required
-                                        placeholder="name@example.com">
+                                    <input type="email" value="name@example.com" class="form-control" name="email"
+                                        required placeholder="name@example.com">
                                     <div class="invalid-feedback">أدخل بريدًا إلكترونيًا صحيحًا.</div>
                                 </div>
 
                                 <div class="col-12 col-md-6">
                                     <label class="form-label">رقم الجوال (سعودي)</label>
-                                    <input type="tel" class="form-control" name="phone" required pattern="^05\d{8}$"
-                                        placeholder="05XXXXXXXX">
+                                    <input type="tel" value="0544444444" class="form-control" name="phone" required
+                                        pattern="^05\d{8}$" placeholder="05XXXXXXXX">
                                     <div class="invalid-feedback">أدخل رقمًا صحيحًا يبدأ بـ 05 وطوله 10 أرقام.</div>
                                 </div>
 
                                 <div class="col-12 col-md-6">
                                     <label class="form-label">كلمة المرور</label>
                                     <div class="input-group">
-                                        <input type="password" class="form-control" id="password" name="password"
-                                            required minlength="8" placeholder="8 أحرف على الأقل">
+                                        <input type="password" value="12345678" class="form-control" id="password"
+                                            name="password" required minlength="8" placeholder="8 أحرف على الأقل">
                                         <button class="btn btn-outline-secondary" type="button" id="togglePass"><i
                                                 class="bi bi-eye"></i></button>
                                         <div class="invalid-feedback">يجب أن تكون 8 أحرف فأكثر.</div>
@@ -74,7 +74,7 @@
 
                                 <div class="col-12 col-md-6">
                                     <label class="form-label">تأكيد كلمة المرور</label>
-                                    <input type="password" class="form-control" id="confirmPassword"
+                                    <input type="password" value="12345678" class="form-control" id="confirmPassword"
                                         name="confirmPassword" required>
                                     <div class="invalid-feedback">كلمتا المرور غير متطابقتين.</div>
                                 </div>
@@ -83,7 +83,7 @@
                                     <label class="form-label">نوع الحساب</label>
                                     <select class="form-select" name="accountType" required>
                                         <option value="">اختر...</option>
-                                        <option value="broker">وسيط عقاري</option>
+                                        <option value="broker" selected>وسيط عقاري</option>
                                         <option value="owner">مالك عقار</option>
                                         <option value="buyer">باحث عن عقار</option>
                                     </select>
@@ -92,7 +92,7 @@
 
                                 <div class="col-12">
                                     <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" id="agree" required>
+                                        <input class="form-check-input" checked type="checkbox" id="agree" required>
                                         <label class="form-check-label" for="agree">
                                             أوافق على <a href="#" class="fw-semibold">الشروط والأحكام</a> و<a href="#"
                                                 class="fw-semibold">سياسة الخصوصية</a>.

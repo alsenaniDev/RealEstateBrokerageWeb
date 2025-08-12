@@ -36,7 +36,7 @@
                         <form id="loginForm" novalidate>
                             <div class="mb-3">
                                 <label class="form-label">البريد الإلكتروني أو الجوال</label>
-                                <input type="text" class="form-control" name="identifier" required
+                                <input type="text" class="form-control" name="identifier" value="test@test.com" required
                                     placeholder="name@example.com أو 05XXXXXXXX">
                                 <div class="invalid-feedback">أدخل بريدًا إلكترونيًا صحيحًا أو رقم جوال سعودي يبدأ بـ
                                     05.</div>
@@ -45,8 +45,8 @@
                             <div class="mb-3">
                                 <label class="form-label">كلمة المرور</label>
                                 <div class="input-group">
-                                    <input type="password" class="form-control" id="loginPass" name="password" required
-                                        minlength="8">
+                                    <input type="password" value="12345678" class="form-control" id="loginPass"
+                                        name="password" required minlength="8">
                                     <button class="btn btn-outline-secondary" type="button" id="toggleLoginPass"><i
                                             class="bi bi-eye"></i></button>
                                     <div class="invalid-feedback">كلمة المرور مطلوبة (8 أحرف على الأقل).</div>
