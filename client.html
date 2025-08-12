@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS (RTL) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.rtl.min.css"
+        integrity="sha384-gXt9imSW0VcJVHezoNQsP+TNrjYXoGcrqBZJpry9zJt8PCQjobwmhMGaDHTASo9N" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <title>صفحة العميل - الوساطة العقارية</title>
+
+    <style>
+        body {
+            background: #f8fafc;
+        }
+
+        .navbar {
+            border-bottom: 1px solid #eee;
+        }
+
+        .stat-card {
+            border: 0;
+            border-radius: 1rem;
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-left: .35rem;
+        }
+
+        .status-pending {
+            background: #f59e0b;
+        }
+
+        .status-approved {
+            background: #10b981;
+        }
+
+        .status-rejected {
+            background: #ef4444;
+        }
+
+        .filter-chip {
+            background: #eef2ff;
+            border: 1px dashed #c7d2fe;
+            color: #3730a3;
+        }
+
+        .table-responsive {
+            border-radius: .75rem;
+            background: #fff;
+        }
+
+        .page-title {
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#"><i class="bi bi-buildings"></i> الوساطة العقارية</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar"
+                aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">لوحة المسؤول</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="client.html">لوحة العميل</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge rounded-pill bg-light text-dark"><i class="bi bi-person-circle"></i> عميل</span>
+                    <img src="https://ui-avatars.com/api/?name=Customer&background=7c3aed&color=fff"
+                        class="rounded-circle" width="36" height="36" alt="customer">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="container-fluid py-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h4 page-title mb-0">مرحبًا بك 👋</h1>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary btn-sm" id="btnResetFilters"><i
+                        class="bi bi-arrow-counterclockwise"></i> تصفير الفلاتر</button>
+            </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="row g-3 kpis mb-4">
+            <div class="col-12 col-md-4">
+                <div class="card stat-card shadow-sm">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="stat-icon"><i class="bi bi-bag fs-5"></i></div>
+                        <div>
+                            <div class="text-muted small">عدد طلبات الشراء</div>
+                            <div class="h5 mb-0">3</div>
+                        </div>
+                        <span class="ms-auto badge bg-warning-subtle text-dark"><i class="bi bi-clock"></i> 1 قيد
+                            المراجعة</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card stat-card shadow-sm">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="stat-icon"><i class="bi bi-houses fs-5"></i></div>
+                        <div>
+                            <div class="text-muted small">عدد العروض</div>
+                            <div class="h5 mb-0">4</div>
+                        </div>
+                        <span class="ms-auto badge bg-success-subtle text-dark"><i class="bi bi-graph-up"></i> 2
+                            منشورة</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card stat-card shadow-sm">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="stat-icon"><i class="bi bi-bell fs-5"></i></div>
+                        <div>
+                            <div class="text-muted small">إشعارات</div>
+                            <div class="h5 mb-0">1</div>
+                        </div>
+                        <span class="ms-auto badge bg-info-subtle text-dark"><i class="bi bi-info-circle"></i> متابعة
+                            جديدة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <ul class="nav nav-tabs mb-3" id="clientTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="tab-dashboard" data-bs-toggle="tab" data-bs-target="#pane-dashboard"
+                    type="button" role="tab">لوحتي</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-create" data-bs-toggle="tab" data-bs-target="#pane-create"
+                    type="button" role="tab">إضافة</button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+
+            <!-- Dashboard: My Requests & My Listings -->
+            <div class="tab-pane fade show active" id="pane-dashboard" role="tabpanel" aria-labelledby="tab-dashboard">
+
+                <!-- Filters (Optional simple) -->
+                <div class="card mb-3 shadow-sm">
+                    <div class="card-body">
+                        <form class="row g-3 align-items-end">
+                            <div class="col-12 col-md-3">
+                                <label class="form-label">بحث عام</label>
+                                <input type="text" class="form-control" id="q" placeholder="ابحث في طلباتك/عروضك">
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <label class="form-label">الحالة</label>
+                                <select class="form-select" id="st">
+                                    <option value="">الكل</option>
+                                    <option value="pending">قيد المراجعة</option>
+                                    <option value="approved">مقبول/منشور</option>
+                                    <option value="rejected">مرفوض</option>
+                                </select>
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <label class="form-label">النوع</label>
+                                <select class="form-select" id="ty">
+                                    <option value="">الكل</option>
+                                    <option value="purchase">طلب شراء</option>
+                                    <option value="listing">عرض عقار</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-2 d-grid">
+                                <button type="button" class="btn btn-primary" id="apply">تطبيق</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Sub Tabs -->
+                <ul class="nav nav-pills mb-3" id="subTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="my-requests-tab" data-bs-toggle="pill"
+                            data-bs-target="#my-requests" type="button" role="tab">
+                            <i class="bi bi-bag"></i> طلباتي
+                            <span class="badge bg-info text-dark ms-1">3</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="my-listings-tab" data-bs-toggle="pill"
+                            data-bs-target="#my-listings" type="button" role="tab">
+                            <i class="bi bi-houses"></i> عروضي
+                            <span class="badge bg-success text-dark ms-1">4</span>
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+
+                    <!-- My Purchase Requests -->
+                    <div class="tab-pane fade show active" id="my-requests" role="tabpanel"
+                        aria-labelledby="my-requests-tab">
+                        <!-- Toggle -->
+                        <div class="d-flex justify-content-end mb-2">
+                            <div class="btn-group" role="group" aria-label="عرض طلباتي">
+                                <button class="btn btn-outline-primary btn-sm active" data-view="table"
+                                    data-target="myreq">
+                                    <i class="bi bi-table"></i> جدول
+                                </button>
+                                <button class="btn btn-outline-primary btn-sm" data-view="cards" data-target="myreq">
+                                    <i class="bi bi-grid"></i> بطاقات
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- TABLE -->
+                        <div id="tableView-myreq">
+                            <div class="table-responsive p-2 shadow-sm">
+                                <table class="table align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>العقار المطلوب</th>
+                                            <th>المدينة</th>
+                                            <th>الميزانية</th>
+                                            <th>التاريخ</th>
+                                            <th>الحالة</th>
+                                            <th class="text-center">إجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>PR-201</td>
+                                            <td>شقة 3 غرف</td>
+                                            <td>الرياض</td>
+                                            <td>800,000 ر.س</td>
+                                            <td>2025-08-08 12:05</td>
+                                            <td><span class="status-dot status-pending"></span><span
+                                                    class="badge bg-warning text-dark">قيد المراجعة</span></td>
+                                            <td class="text-center">
+                                                <div class="btn-group">
+                                                    <button class="btn btn-sm btn-outline-primary"
+                                                        data-bs-toggle="offcanvas" data-bs-target="#detailCanvas"
+                                                        data-type="purchase" data-id="PR-201"><i class="bi bi-eye"></i>
+                                                        عرض</button>
+                                                    <button class="btn btn-sm btn-outline-secondary"><i
+                                                            class="bi bi-pencil"></i> تعديل</button>
+                                                    <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i>
+                                                        حذف</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>PR-202</td>
+                                            <td>فلة فاخرة</td>
+                                            <td>جدة</td>
+                                            <td>2,200,000 ر.س</td>
+                                            <td>2025-08-09 09:11</td>
+                                            <td><span class="status-dot status-approved"></span><span
+                                                    class="badge bg-success">مقبول</span></td>
+                                            <td class="text-center">
+                                                <button class="btn btn-sm btn-outline-primary"
+                                                    data-bs-toggle="offcanvas" data-bs-target="#detailCanvas"
+                                                    data-type="purchase" data-id="PR-202"><i class="bi bi-eye"></i>
+                                                    عرض</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>PR-203</td>
+                                            <td>أرض سكنية</td>
+                                            <td>الدمام</td>
+                                            <td>950,000 ر.س</td>
+                                            <td>2025-08-11 15:40</td>
+                                            <td><span class="status-dot status-rejected"></span><span
+                                                    class="badge bg-danger">مرفوض</span></td>
+                                            <td class="text-center">
+                                                <button class="btn btn-sm btn-outline-primary"
+                                                    data-bs-toggle="offcanvas" data-bs-target="#detailCanvas"
+                                                    data-type="purchase" data-id="PR-203"><i class="bi bi-eye"></i>
+                                                    عرض</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- CARDS -->
+                        <div id="cardView-myreq" class="row g-3" style="display:none;">
+                            <!-- Card PR-201 -->
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <div class="card shadow-sm h-100">
+                                    <div class="card-body">
+                                        <h6 class="mb-2">PR-201 • شقة 3 غرف</h6>
+                                        <p class="mb-1"><i class="bi bi-geo-alt"></i> الرياض</p>
+                                        <p class="mb-1"><i class="bi bi-cash-coin"></i> 800,000 ر.س</p>
+                                        <p class="mb-2"><i class="bi bi-calendar-event"></i> 2025-08-08 12:05</p>
+                                        <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i>
+                                            قيد المراجعة</span>
+                                    </div>
+                                    <div class="card-footer bg-white">
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-outline-primary flex-fill"
+                                                data-bs-toggle="offcanvas" data-bs-target="#detailCanvas"
+                                                data-type="purchase" data-id="PR-201"><i class="bi bi-eye"></i>
+                                                عرض</button>
+                                            <button class="btn btn-sm btn-outline-secondary flex-fill"><i
+                                                    class="bi bi-pencil"></i> تعديل</button>
+                                            <button class="btn btn-sm btn-danger flex-fill"><i class="bi bi-trash"></i>
+                                                حذف</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card PR-202 -->
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <div class="card shadow-sm h-100">
+                                    <div class="card-body">
+                                        <h6 class="mb-2">PR-202 • فلة فاخرة</h6>
+                                        <p class="mb-1"><i class="bi bi-geo-alt"></i> جدة</p>
+                                        <p class="mb-1"><i class="bi bi-cash-coin"></i> 2,200,000 ر.س</p>
+                                        <p class="mb-2"><i class="bi bi-calendar-event"></i> 2025-08-09 09:11</p>
+                                        <span class="badge bg-success"><i class="bi bi-check2"></i> مقبول</span>
+                                    </div>
+                                    <div class="card-footer bg-white">
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-outline-primary flex-fill"
+                                                data-bs-toggle="offcanvas" data-bs-target="#detailCanvas"
+                                                data-type="purchase" data-id="PR-202"><i class="bi bi-eye"></i>
+                                                عرض</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card PR-203 -->
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <div class="card shadow-sm h-100">
+                                    <div class="card-body">
+                                        <h6 class="mb-2">PR-203 • أرض سكنية</h6>
+                                        <p class="mb-1"><i class="bi bi-geo-alt"></i> الدمام</p>
+                                        <p class="mb-1"><i class="bi bi-cash-coin"></i> 950,000 ر.س</p>
+                                        <p class="mb-2"><i class="bi bi-calendar-event"></i> 2025-08-11 15:40</p>
+                                        <span class="badge bg-danger"><i class="bi bi-x-circle"></i> مرفوض</span>
+                                    </div>
+                                    <div class="card-footer bg-white">
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-outline-primary flex-fill"
+                                                data-bs-toggle="offcanvas" data-bs-target="#detailCanvas"
+                                                data-type="purchase" data-id="PR-203"><i class="bi bi-eye"></i>
+                                                عرض</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- My Listings -->
+                    <div class="tab-pane fade" id="my-listings" role="tabpanel" aria-labelledby="my-listings-tab">
+                        <!-- Toggle -->
+                        <div class="d-flex justify-content-end mb-2">
+                            <div class="btn-group" role="group" aria-label="عرض عروضي">
+                                <button class="btn btn-outline-primary btn-sm active" data-view="table"
+                                    data-target="mylist">
+                                    <i class="bi bi-table"></i> جدول
+                                </button>
+                                <button class="btn btn-outline-primary btn-sm" data-view="cards" data-target="mylist">
+                                    <i class="bi bi-grid"></i> بطاقات
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- TABLE -->
+                        <div id="tableView-mylist">
+                            <div class="table-responsive p-2 shadow-sm">
+                                <table class="table align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>نوع العقار</th>
+                                            <th>المدينة</th>
+                                            <th>السعر</th>
+                                            <th>التاريخ</th>
+                                            <th>الحالة</th>
+                                            <th class="text-center">إجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>LS-310</td>
+                                            <td>شقة فندقية</td>
+                                            <td>الرياض</td>
+                                            <td>1,150,000 ر.س</td>
+                                            <td>2025-08-07 10:33</td>
+                                            <td><span class="status-dot status-approved"></span><span
+                                                    class="badge bg-success">منشور</span></td>
+                                            <td class="text-center">
+                                                <div class="btn-group">
+                                                    <button class="btn btn-sm btn-outline-primary"
+                                                        data-bs-toggle="offcanvas" data-bs-target="#detailCanvas"
+                                                        data-type="listing" data-id="LS-310"><i class="bi bi-eye"></i>
+                                                        عرض</button>
+                                                    <button class="btn btn-sm btn-outline-secondary"><i
+                                                            class="bi bi-pencil"></i> تعديل</button>
+                                                    <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i>
+                                                        حذف</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>LS-311</td>
+                                            <td>أرض سكنية</td>
+                                            <td>مكة</td>
+                                            <td>900,000 ر.س</td>
+                                            <td>2025-08-09 19:02</td>
+                                            <td><span class="status-dot status-pending"></span><span
+                                                    class="badge bg-warning text-dark">بانتظار النشر</span></td>
+                                            <td class="text-center">
+                                                <div class="btn-group">
+                                                    <button class="btn btn-sm btn-outline-primary"
+                                                        data-bs-toggle="offcanvas" data-bs-target="#detailCanvas"
+                                                        data-type="listing" data-id="LS-311"><i class="bi bi-eye"></i>
+                                                        عرض</button>
+                                                    <button class="btn btn-sm btn-success"><i class="bi bi-upload"></i>
+                                                        طلب نشر</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- CARDS -->
+                        <div id="cardView-mylist" class="row g-3" style="display:none;">
+                            <!-- Card LS-310 -->
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <div class="card shadow-sm h-100">
+                                    <div class="card-body">
+                                        <h6 class="mb-2">LS-310 • شقة فندقية</h6>
+                                        <p class="mb-1"><i class="bi bi-geo-alt"></i> الرياض</p>
+                                        <p class="mb-1"><i class="bi bi-cash-coin"></i> 1,150,000 ر.س</p>
+                                        <p class="mb-2"><i class="bi bi-calendar-event"></i> 2025-08-07 10:33</p>
+                                        <span class="badge bg-success"><i class="bi bi-check2"></i> منشور</span>
+                                    </div>
+                                    <div class="card-footer bg-white">
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-outline-primary flex-fill"
+                                                data-bs-toggle="offcanvas" data-bs-target="#detailCanvas"
+                                                data-type="listing" data-id="LS-310"><i class="bi bi-eye"></i>
+                                                عرض</button>
+                                            <button class="btn btn-sm btn-outline-secondary flex-fill"><i
+                                                    class="bi bi-pencil"></i> تعديل</button>
+                                            <button class="btn btn-sm btn-danger flex-fill"><i class="bi bi-trash"></i>
+                                                حذف</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card LS-311 -->
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <div class="card shadow-sm h-100">
+                                    <div class="card-body">
+                                        <h6 class="mb-2">LS-311 • أرض سكنية</h6>
+                                        <p class="mb-1"><i class="bi bi-geo-alt"></i> مكة</p>
+                                        <p class="mb-1"><i class="bi bi-cash-coin"></i> 900,000 ر.س</p>
+                                        <p class="mb-2"><i class="bi bi-calendar-event"></i> 2025-08-09 19:02</p>
+                                        <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i>
+                                            بانتظار النشر</span>
+                                    </div>
+                                    <div class="card-footer bg-white">
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-outline-primary flex-fill"
+                                                data-bs-toggle="offcanvas" data-bs-target="#detailCanvas"
+                                                data-type="listing" data-id="LS-311"><i class="bi bi-eye"></i>
+                                                عرض</button>
+                                            <button class="btn btn-sm btn-success flex-fill"><i
+                                                    class="bi bi-upload"></i> طلب نشر</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> <!-- /my-listings -->
+
+                </div> <!-- /sub tab content -->
+            </div>
+
+            <!-- Create: Add Purchase Request OR Listing -->
+            <div class="tab-pane fade" id="pane-create" role="tabpanel" aria-labelledby="tab-create">
+                <div class="row g-3">
+
+                    <!-- Add Purchase Request -->
+                    <div class="col-12 col-lg-6">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-header bg-white">
+                                <h6 class="mb-0"><i class="bi bi-bag-plus"></i> إضافة طلب شراء</h6>
+                            </div>
+                            <div class="card-body">
+                                <form id="formPurchase" novalidate>
+                                    <div class="mb-3">
+                                        <label class="form-label">نوع العقار المطلوب</label>
+                                        <select class="form-select" name="propertyType" required>
+                                            <option value="">اختر...</option>
+                                            <option>شقة</option>
+                                            <option>فلة</option>
+                                            <option>أرض سكنية</option>
+                                            <option>محل تجاري</option>
+                                        </select>
+                                        <div class="invalid-feedback">الرجاء اختيار النوع.</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">المدينة</label>
+                                        <input type="text" class="form-control" name="city" placeholder="مثال: الرياض"
+                                            required>
+                                        <div class="invalid-feedback">المدينة مطلوبة.</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">الميزانية (ر.س)</label>
+                                        <input type="number" class="form-control" name="budget" min="1" step="1000"
+                                            required>
+                                        <div class="invalid-feedback">أدخل ميزانية صحيحة.</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">الوصف</label>
+                                        <textarea class="form-control" rows="3" name="notes"
+                                            placeholder="تفاصيل إضافية (اختياري)"></textarea>
+                                    </div>
+                                    <div class="d-grid">
+                                        <button class="btn btn-primary" type="submit"><i class="bi bi-send"></i> إرسال
+                                            الطلب</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add Listing -->
+                    <div class="col-12 col-lg-6">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-header bg-white">
+                                <h6 class="mb-0"><i class="bi bi-house-add"></i> إضافة عرض عقار</h6>
+                            </div>
+                            <div class="card-body">
+                                <form id="formListing" novalidate>
+                                    <div class="mb-3">
+                                        <label class="form-label">نوع العقار</label>
+                                        <select class="form-select" name="l_type" required>
+                                            <option value="">اختر...</option>
+                                            <option>شقة</option>
+                                            <option>فلة</option>
+                                            <option>أرض سكنية</option>
+                                            <option>شقة فندقية</option>
+                                        </select>
+                                        <div class="invalid-feedback">الرجاء اختيار النوع.</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">المدينة</label>
+                                        <input type="text" class="form-control" name="l_city" required>
+                                        <div class="invalid-feedback">المدينة مطلوبة.</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">السعر (ر.س)</label>
+                                        <input type="number" class="form-control" name="l_price" min="1" step="1000"
+                                            required>
+                                        <div class="invalid-feedback">أدخل سعرًا صحيحًا.</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">الوصف</label>
+                                        <textarea class="form-control" rows="3" name="l_desc"
+                                            placeholder="وصف مختصر"></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">صور (اختياري)</label>
+                                        <input type="file" class="form-control" name="l_images" multiple
+                                            accept="image/*">
+                                    </div>
+                                    <div class="d-grid">
+                                        <button class="btn btn-success" type="submit"><i class="bi bi-upload"></i> نشر
+                                            العرض</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div> <!-- /pane-create -->
+
+        </div> <!-- /tab-content -->
+    </div> <!-- /container -->
+
+    <!-- Offcanvas: Details -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="detailCanvas" aria-labelledby="detailCanvasLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="detailCanvasLabel"><i class="bi bi-card-list"></i> تفاصيل العنصر</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="detailContent">
+                <div class="text-muted">اختر "عرض" من أي عنصر للاطلاع على التفاصيل هنا.</div>
+            </div>
+            <hr>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary flex-fill"><i class="bi bi-pencil"></i> تعديل</button>
+                <button class="btn btn-danger flex-fill"><i class="bi bi-trash"></i> حذف</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1080">
+        <div id="feedbackToast" class="toast align-items-center text-white bg-success border-0" role="alert"
+            aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">تم الحفظ بنجاح.</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="إغلاق"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+    <!-- Page Script -->
+    <script>
+        // تبديل الجدول/البطاقات (مع حفظ التفضيل بالمتصفح)
+        (function () {
+            const storageKey = 'clientViewPref'; // { myreq: 'table'|'cards', mylist: 'table'|'cards' }
+            const pref = JSON.parse(localStorage.getItem(storageKey) || '{}');
+
+            function applyPref(key, view) {
+                const table = document.getElementById(`tableView-${key}`);
+                const cards = document.getElementById(`cardView-${key}`);
+                if (!table || !cards) return;
+                table.style.display = (view === 'table') ? 'block' : 'none';
+                cards.style.display = (view === 'cards') ? 'flex' : 'none';
+                document.querySelectorAll(`[data-target="${key}"]`).forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-view') === view);
+                });
+                pref[key] = view;
+                localStorage.setItem(storageKey, JSON.stringify(pref));
+            }
+
+            document.querySelectorAll('[data-view][data-target]').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    applyPref(this.getAttribute('data-target'), this.getAttribute('data-view'));
+                });
+            });
+
+            // تفعيل التفضيل عند التحميل
+            ['myreq', 'mylist'].forEach(k => applyPref(k, pref[k] || 'table'));
+        })();
+
+        // تعبئة تفاصيل الـ Offcanvas (Mock)
+        const canvas = document.getElementById('detailCanvas');
+        canvas.addEventListener('show.bs.offcanvas', (e) => {
+            const btn = e.relatedTarget;
+            const type = btn?.getAttribute('data-type') || '-';
+            const id = btn?.getAttribute('data-id') || '-';
+            const title = (type === 'purchase' ? 'طلب شراء' : type === 'listing' ? 'عرض عقار' : 'عنصر');
+            document.getElementById('detailContent').innerHTML = `
+        <div class="d-flex align-items-center mb-3">
+          <div class="stat-icon me-2"><i class="bi bi-info-circle"></i></div>
+          <div>
+            <div class="fw-bold">${title}</div>
+            <div class="text-muted small">رقم: ${id}</div>
+          </div>
+        </div>
+        <ul class="list-group mb-3">
+          <li class="list-group-item d-flex justify-content-between"><span class="text-muted">النوع</span><span>${type}</span></li>
+          <li class="list-group-item d-flex justify-content-between"><span class="text-muted">وصف</span><span>—</span></li>
+          <li class="list-group-item d-flex justify-content-between"><span class="text-muted">تاريخ الإنشاء</span><span>—</span></li>
+        </ul>`;
+        });
+
+        // توست عام
+        function showToast(msg, isSuccess = true) {
+            const toastEl = document.getElementById('feedbackToast');
+            toastEl.classList.toggle('bg-success', isSuccess);
+            toastEl.classList.toggle('bg-danger', !isSuccess);
+            toastEl.querySelector('.toast-body').textContent = msg;
+            new bootstrap.Toast(toastEl).show();
+        }
+
+        // تحقق ونموذج: إضافة طلب شراء
+        (function () {
+            const form = document.getElementById('formPurchase');
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
+                // TODO: استبدل بـ API حقيقي
+                // fetch('/api/client/purchase', {method:'POST', body: new FormData(form)})
+                showToast('تم إرسال طلب الشراء بنجاح ✅');
+                form.reset(); form.classList.remove('was-validated');
+            });
+        })();
+
+        // تحقق ونموذج: إضافة عرض
+        (function () {
+            const form = document.getElementById('formListing');
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
+                // TODO: استبدل بـ API حقيقي
+                // fetch('/api/client/listing', {method:'POST', body: new FormData(form)})
+                showToast('تم نشر العرض بنجاح ✅');
+                form.reset(); form.classList.remove('was-validated');
+            });
+        })();
+
+        // فلاتر مبسطة (لوحتي) — Mock
+        document.getElementById('apply').addEventListener('click', () => {
+            // هنا تقدر تربطها بفلترة فعلية/نداء API
+            showToast('تم تطبيق الفلاتر على قائمتك ✅');
+        });
+
+        // زر تصفير الفلاتر
+        document.getElementById('btnResetFilters').addEventListener('click', () => {
+            ['q', 'st', 'ty'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            showToast('تم تصفير الفلاتر ✅');
+        });
+    </script>
+</body>
+
+</html>

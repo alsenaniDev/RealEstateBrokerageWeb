@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.rtl.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <title>تسجيل حساب جديد</title>
+    <style>
+        body {
+            background: #f8fafc
+        }
+
+        .card {
+            border-radius: 1rem
+        }
+
+        .form-check-label a {
+            text-decoration: none
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-light bg-white border-bottom">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="bi bi-buildings"></i> الوساطة العقارية</a>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h1 class="h4 mb-3">تسجيل حساب جديد</h1>
+                        <p class="text-muted mb-4">أنشئ حسابك وابدأ بإضافة العروض أو تقديم طلبات الشراء.</p>
+
+                        <form id="registerForm" novalidate>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label">الاسم الكامل</label>
+                                    <input type="text" class="form-control" name="fullName" required minlength="3"
+                                        placeholder="مثال: محمد العسيري">
+                                    <div class="invalid-feedback">أدخل اسمًا صحيحًا (3 أحرف فأكثر).</div>
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label">البريد الإلكتروني</label>
+                                    <input type="email" class="form-control" name="email" required
+                                        placeholder="name@example.com">
+                                    <div class="invalid-feedback">أدخل بريدًا إلكترونيًا صحيحًا.</div>
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label">رقم الجوال (سعودي)</label>
+                                    <input type="tel" class="form-control" name="phone" required pattern="^05\d{8}$"
+                                        placeholder="05XXXXXXXX">
+                                    <div class="invalid-feedback">أدخل رقمًا صحيحًا يبدأ بـ 05 وطوله 10 أرقام.</div>
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label">كلمة المرور</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="password" name="password"
+                                            required minlength="8" placeholder="8 أحرف على الأقل">
+                                        <button class="btn btn-outline-secondary" type="button" id="togglePass"><i
+                                                class="bi bi-eye"></i></button>
+                                        <div class="invalid-feedback">يجب أن تكون 8 أحرف فأكثر.</div>
+                                    </div>
+                                    <div class="form-text">يُفضّل أن تحتوي على حروف كبيرة وصغيرة وأرقام.</div>
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label">تأكيد كلمة المرور</label>
+                                    <input type="password" class="form-control" id="confirmPassword"
+                                        name="confirmPassword" required>
+                                    <div class="invalid-feedback">كلمتا المرور غير متطابقتين.</div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label">نوع الحساب</label>
+                                    <select class="form-select" name="accountType" required>
+                                        <option value="">اختر...</option>
+                                        <option value="broker">وسيط عقاري</option>
+                                        <option value="owner">مالك عقار</option>
+                                        <option value="buyer">باحث عن عقار</option>
+                                    </select>
+                                    <div class="invalid-feedback">اختر نوع الحساب.</div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="agree" required>
+                                        <label class="form-check-label" for="agree">
+                                            أوافق على <a href="#" class="fw-semibold">الشروط والأحكام</a> و<a href="#"
+                                                class="fw-semibold">سياسة الخصوصية</a>.
+                                        </label>
+                                        <div class="invalid-feedback">يجب الموافقة للمتابعة.</div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 d-grid">
+                                    <button class="btn btn-primary" type="submit"><i class="bi bi-person-plus"></i>
+                                        إنشاء الحساب</button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <hr class="my-4">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">لديك حساب بالفعل؟</span>
+                            <a href="login.html" class="fw-semibold">تسجيل الدخول</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alert -->
+                <div id="msgBox" class="alert d-none mt-3" role="alert"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const form = document.getElementById('registerForm');
+        const pass = document.getElementById('password');
+        const pass2 = document.getElementById('confirmPassword');
+        const msg = document.getElementById('msgBox');
+        document.getElementById('togglePass').onclick = function () {
+            const t = pass.type === 'password' ? 'text' : 'password';
+            pass.type = t;
+            this.firstElementChild.classList.toggle('bi-eye-slash');
+            this.firstElementChild.classList.toggle('bi-eye');
+        };
+
+        function validatePasswords() {
+            if (pass.value && pass2.value && pass.value !== pass2.value) {
+                pass2.setCustomValidity('mismatch');
+            } else {
+                pass2.setCustomValidity('');
+            }
+        }
+        pass.addEventListener('input', validatePasswords);
+        pass2.addEventListener('input', validatePasswords);
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            validatePasswords();
+            if (!form.checkValidity()) {
+                form.classList.add('was-validated');
+                return;
+            }
+            // TODO: نداء API للتسجيل
+            // const res = await fetch('/api/auth/register', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({...})})
+            msg.className = 'alert alert-success mt-3';
+            msg.textContent = 'تم إنشاء الحساب بنجاح! تم إرسال رمز التحقق إلى جوالك.';
+            msg.classList.remove('d-none');
+            setTimeout(() => location.href = 'otp.html?phone=' + encodeURIComponent(form.phone.value), 800);
+        });
+    </script>
+</body>
+
+</html>

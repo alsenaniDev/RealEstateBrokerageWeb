@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap');
+
+html,
+* {
+    font-family: "Cairo", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+}
+
+body {
+    background: #f8fafc;
+}
+
+.navbar {
+    border-bottom: 1px solid #eee;
+}
+
+.stat-card {
+    border: 0;
+    border-radius: 1rem;
+}
+
+.stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+}
+
+.table thead th {
+    white-space: nowrap;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-left: .35rem;
+}
+
+.status-pending {
+    background: #f59e0b;
+}
+
+.status-approved {
+    background: #10b981;
+}
+
+.status-rejected {
+    background: #ef4444;
+}
+
+.filter-chip {
+    background: #eef2ff;
+    border: 1px dashed #c7d2fe;
+    color: #3730a3;
+}
+
+.offcanvas-header {
+    border-bottom: 1px solid #eee;
+}
+
+.table-responsive {
+    border-radius: 0.75rem;
+    background: #fff;
+}
+
+.kpis .card-body {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.search-input::placeholder {
+    color: #94a3b8;
+}
+
+.badge-light {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.page-title {
+    font-weight: 700;
+}

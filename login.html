@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.rtl.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <title>تسجيل الدخول</title>
+    <style>
+        body {
+            background: #f8fafc
+        }
+
+        .card {
+            border-radius: 1rem
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-light bg-white border-bottom">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="bi bi-buildings"></i> الوساطة العقارية</a>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-7 col-lg-5">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h1 class="h4 mb-2">تسجيل الدخول</h1>
+                        <p class="text-muted mb-4">ادخل بريدك الإلكتروني أو جوالك، ثم كلمة المرور.</p>
+
+                        <form id="loginForm" novalidate>
+                            <div class="mb-3">
+                                <label class="form-label">البريد الإلكتروني أو الجوال</label>
+                                <input type="text" class="form-control" name="identifier" required
+                                    placeholder="name@example.com أو 05XXXXXXXX">
+                                <div class="invalid-feedback">أدخل بريدًا إلكترونيًا صحيحًا أو رقم جوال سعودي يبدأ بـ
+                                    05.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">كلمة المرور</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="loginPass" name="password" required
+                                        minlength="8">
+                                    <button class="btn btn-outline-secondary" type="button" id="toggleLoginPass"><i
+                                            class="bi bi-eye"></i></button>
+                                    <div class="invalid-feedback">كلمة المرور مطلوبة (8 أحرف على الأقل).</div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="remember">
+                                    <label class="form-check-label" for="remember">تذكرني</label>
+                                </div>
+                                <a href="#" class="small">نسيت كلمة المرور؟</a>
+                            </div>
+
+                            <div class="d-grid">
+                                <button class="btn btn-primary" type="submit"><i class="bi bi-box-arrow-in-right"></i>
+                                    دخول</button>
+                            </div>
+                        </form>
+
+                        <hr class="my-4">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">ليس لديك حساب؟</span>
+                            <a href="register.html" class="fw-semibold">إنشاء حساب</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="msgBox" class="alert d-none mt-3" role="alert"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const form = document.getElementById('loginForm');
+        const passBtn = document.getElementById('toggleLoginPass');
+        const pass = document.getElementById('loginPass');
+        const msg = document.getElementById('msgBox');
+
+        passBtn.onclick = function () {
+            const t = pass.type === 'password' ? 'text' : 'password';
+            pass.type = t;
+            this.firstElementChild.classList.toggle('bi-eye-slash');
+            this.firstElementChild.classList.toggle('bi-eye');
+        };
+
+        function isValidIdentifier(value) {
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+            const phoneOk = /^05\d{8}$/.test(value);
+            return emailOk || phoneOk;
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const idVal = form.identifier.value.trim();
+            if (!isValidIdentifier(idVal)) {
+                form.identifier.setCustomValidity('invalid');
+            } else {
+                form.identifier.setCustomValidity('');
+            }
+            if (!form.checkValidity()) {
+                form.classList.add('was-validated');
+                return;
+            }
+            // TODO: نداء API لتسجيل الدخول
+            // const res = await fetch('/api/auth/login', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ identifier:idVal, password: pass.value, remember: document.getElementById('remember').checked })})
+            // مثال افتراضي:
+            const isAdmin = idVal.endsWith('@admin.sa'); // مثال: لو كان أدمن
+            msg.className = 'alert alert-success';
+            msg.textContent = 'تم تسجيل الدخول بنجاح ✅';
+            msg.classList.remove('d-none');
+            setTimeout(() => location.href = isAdmin ? 'admin.html' : 'client.html', 700);
+        });
+    </script>
+</body>
+
+</html>
